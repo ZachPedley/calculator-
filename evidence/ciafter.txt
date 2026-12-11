@@ -1,2 +1,0 @@
-test_batch_calculator.py::test_add PASSED
-============================== 10 passed in 0.02s ==============================

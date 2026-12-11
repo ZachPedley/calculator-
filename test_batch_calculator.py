@@ -45,5 +45,5 @@ def test_two_invalid_numbers():
     assert process_calculation("multiply", "abc", "def") == ("ERROR", "", "INVALID_NUMBER")
 def test_division_by_zero():
     assert process_calculation("divide", "10", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
-def test_all_incorrect_inputs();
+def test_all_incorrect_inputs():
     assert process_calcultion("power", "abc", "def") == ("ERROR", "", "UNKNOWN_OPERATION")

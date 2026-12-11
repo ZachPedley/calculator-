@@ -46,4 +46,4 @@ def test_two_invalid_numbers():
 def test_division_by_zero():
     assert process_calculation("divide", "10", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
 def test_all_incorrect_inputs():
-    assert process_calcultion("power", "abc", "def") == ("ERROR", "", "UNKNOWN_OPERATION")
+    assert process_calculation("power", "abc", "def") == ("ERROR", "", "UNKNOWN_OPERATION")

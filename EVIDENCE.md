@@ -27,13 +27,19 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: [R 7, test_batch_calculator.py - test_add()]
+- Expected result and actual failure: [expected a return of ("OK", 10, ""), actual error = NotImplementedError]
+- Before/fix commits: [before - fe4f4c15df89eeec9c45304691ad1043f76c1aff  fix - 972d5c3d13a63c88d1723152c4973df761a50689]
+- Failing/passing local runs: [Failing = command - python3 -m pytest -v evidence/local-before.txt 2>&1, outcome - batch_calculator.py:26: NotImplementedError, log path - h-drive/DevOps/calculator/evidence/local-before.txt
+                               Passing = command - python3 -m pytest -v evidence/local-after.txt 2>&1 outcome - test_batch_calculator.py::test_add PASSED, log path - h-drive/DevOps/calculator/evidence/local-after.txt]
+- Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48661255739/job/149562469166#step:5:41, post commit hash - fe4f4c15df89eeec9c45304691ad1043f76c1aff, saved files in evidence/ - local-before.txt, ci-before.txt, before-commit.txt, ci-before.png, NotImplementedError.png
+                            Passing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48678261057/job/149621946311, post commit hash - 972d5c3d13a63c88d1723152c4973df761a50689, new saved files in evidence/ - local-after.txt, fix-commit.txt, ci-after.png]
+- CI diagnosis: [Failing = event - push, runner - ubuntu-latest, job - tests, failed step - Run the tests, log message - FAILED test_batch_calculator.py::test_add - NotImplementedError
+                 Passing = event - push, runner - ubuntu-latest, job - tests, failed step - N\A, log message - test_batch_calculator.py::test_add PASSED ]
+- Cause and implementation fix: [cause - Haven't written the program for batch_calculator.py 
+                                fix - written process calculation, tests for the 3 input validations in order and calls the correct function if all the inputs are valid. Can call all 4 functions in calculator.py]
+                                
+ - Review: [The test exposed missing behavior in the stub and it passed after I implemented the input validation and calls the correct function for the operation that is inputted]
 
 ## 3. Repeatable checks and local hook
 

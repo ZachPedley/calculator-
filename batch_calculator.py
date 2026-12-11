@@ -19,18 +19,24 @@ def process_calculation(operation, a_text, b_text):
     See the brief for the full contract. You may add small helper functions.
     """
 
-
     operation = operation.strip()
-    a_num = float(a_text.strip())
-    b_num = float(b_text.strip())
     valid_operations = ["add", "subtract", "multiply", "divide"]
-
+# Check if operation nput is valid
     if (operation not in valid_operations):
         return ("ERROR", "", "UNKNOWN_OPERATION")
-    elif ( (type(a_num) != float or type(b_num) != float) or (a_num == "" or b_num == "")):
+# Check if number inputs are valid
+    try:
+        a_num = float(a_text.strip())
+        b_num = float(b_text.strip())
+    except ValueError:
         return ("ERROR", "", "INVALID_NUMBER")
+# Check if number inputs are empty
+    if (a_num == "" or b_num == ""):
+        return ("ERROR", "", "INVALID_NUMBER")
+# Check if inputs are trying to divide by zero
     elif ((operation == "divide") and (b_num == 0)):
         return ("ERROR", "", "DIVISION_BY_ZERO")
+# Inputs are all vaild so call correct function and return the tupple
     else:
         if(operation == "add"):
             numeric_result =  add(a_num, b_num)

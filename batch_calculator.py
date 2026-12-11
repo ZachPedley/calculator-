@@ -10,17 +10,39 @@ from calculator import add, subtract, multiply, divide
 def process_calculation(operation, a_text, b_text):
     """Return (status, result, error_code) for one calculation.
 
-    Inputs are strings. Trim whitespace and use the four imported lab functions.
-    Success: ("OK", numeric_result, "").
+    Inputs are strings. Trim whitespace and use the four imported lab functions. --> var = input.strip()
+    Success: ("OK", numeric_result, ""). --> returns in the else statement
     The error_code is empty on success because there is no error to report.
-    Error: ("ERROR", "", error_code).
+    Error: ("ERROR", "", error_code). --> returns in the first 3 if statements
 
-    Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+    Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO. --> if statements
     See the brief for the full contract. You may add small helper functions.
     """
 
-    print(f"operation: {operation}")
-    print(f"a_text: {a_text}")
-    print(f"b_text: {b_text}")
 
-    raise NotImplementedError("Complete process_calculation for the coursework")
+    operation = operation.strip()
+    a_num = float(a_text.strip())
+    b_num = float(b_text.strip())
+    valid_operations = ["add", "subtract", "multiply", "divide"]
+
+    if (operation not in valid_operations):
+        return ("ERROR", "", "UNKNOWN_OPERATION")
+    elif ( (type(a_num) != float or type(b_num) != float) or (a_num == "" or b_num == "")):
+        return ("ERROR", "", "INVALID_NUMBER")
+    elif ((operation == "divide") and (b_num == 0)):
+        return ("ERROR", "", "DIVISION_BY_ZERO")
+    else:
+        if(operation == "add"):
+            numeric_result =  add(a_num, b_num)
+            return ("OK", numeric_result, "")
+        elif(operation == "subtract"):
+            numeric_result = subtract(a_num, b_num)
+            return ("OK", numeric_result, "")
+        elif(operation == "multiply"):
+            numeric_result = multiply(a_num, b_num)
+            return ("OK", numeric_result, "")
+        else:
+            numeric_result = divide(a_num, b_num)
+            return ("OK", numeric_result, "")
+
+

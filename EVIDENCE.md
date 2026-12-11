@@ -22,17 +22,17 @@ submit the final CI run as a separate PDF or screenshot.
 - Feature branch and PR: [coursework, PR Pending]
 - Self-review: [Pending step 4]
 
-## 2. Test failure, diagnosis and fix
+## 2.1. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R 7, test_batch_calculator.py - test_add()]
+- Requirement and retained test: [R5&7, test_batch_calculator.py - test_add()]
 - Expected result and actual failure: [expected a return of ("OK", 10, ""), actual error = NotImplementedError]
 - Before/fix commits: [before - fe4f4c15df89eeec9c45304691ad1043f76c1aff  fix - 972d5c3d13a63c88d1723152c4973df761a50689]
 - Failing/passing local runs: [Failing = command - python3 -m pytest -v evidence/local-before.txt 2>&1, outcome - batch_calculator.py:26: NotImplementedError, log path - h-drive/DevOps/calculator/evidence/local-before.txt
                                Passing = command - python3 -m pytest -v evidence/local-after.txt 2>&1 outcome - test_batch_calculator.py::test_add PASSED, log path - h-drive/DevOps/calculator/evidence/local-after.txt]
-- Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48661255739/job/149562469166#step:5:41, post commit hash - fe4f4c15df89eeec9c45304691ad1043f76c1aff, saved files in evidence/ - local-before.txt, ci-before.txt, before-commit.txt, ci-before.png, NotImplementedError.png
+- Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48661255739/job/149562469166#step:5:41, post commit hash - fe4f4c15df89eeec9c45304691ad1043f76c1aff, new saved files in evidence/ - local-before.txt, ci-before.txt, before-commit.txt, ci-before.png, NotImplementedError.png
                             Passing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48678261057/job/149621946311, post commit hash - 972d5c3d13a63c88d1723152c4973df761a50689, new saved files in evidence/ - local-after.txt, fix-commit.txt, ci-after.png]
 - CI diagnosis: [Failing = event - push, runner - ubuntu-latest, job - tests, failed step - Run the tests, log message - FAILED test_batch_calculator.py::test_add - NotImplementedError
                  Passing = event - push, runner - ubuntu-latest, job - tests, failed step - N\A, log message - test_batch_calculator.py::test_add PASSED ]
@@ -40,6 +40,38 @@ missing feature is acceptable; retain the test in the final suite.
                                 fix - written process calculation, tests for the 3 input validations in order and calls the correct function if all the inputs are valid. Can call all 4 functions in calculator.py]
                                 
  - Review: [The test exposed missing behavior in the stub and it passed after I implemented the input validation and calls the correct function for the operation that is inputted]
+
+## 2.2. Test failure, diagnosis and fix
+
+Plan this before fixing the chosen missing requirement or defect. An initially
+missing feature is acceptable; retain the test in the final suite.
+
+- Requirement and retained test: [R5&7, test_batch_calculator.py - test_all_incorrect_inputs()]
+- Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - SyntaxError]
+- Before/fix commits: [before - 854f5626786519407b8a6bf8499fb654ebc8bcc7  fix - c1e13037ca2d00426ec3ded842358741b89b591a]
+- Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48694400016/job/149677728741?pr=11, post commit hash - 983f5668da1facb5d76a8592b356290d07f9ceef, new saved files in evidence/ - SyntaxError.png, mixed-results.csv, summary.txt, results.csv
+                            Passing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48696878844/job/149686233760?pr=11, post commit hash - c1e13037ca2d00426ec3ded842358741b89b591a, new saved files in evidence/ - N/A]
+- CI diagnosis: [Failing = event - push, runner - ubuntu-latest, job - tests, failed step - Run the tests, log message - ERROR test_batch_calculator.py SyntaxError: expected ':'
+                 Passing = event - push, runner - ubuntu-latest, job - tests, failed step - N\A, log message - ]
+- Cause and implementation fix: [cause - Accidental use of semicolon instead of colon to declare test_all_incorrect_inputs  
+                                fix - Replace the semicolon with a colon]
+- Review: [The test exposed a Syntax error within rest_batch_calculator.py that caused the program to crash and not run. After fixing, a new error has been revealed, see 2.3.]
+
+## 2.3. Test failure, diagnosis and fix
+
+Plan this before fixing the chosen missing requirement or defect. An initially
+missing feature is acceptable; retain the test in the final suite.
+
+- Requirement and retained test: [R5&7, test_batch_calculator.py - ]
+- Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - NameError]
+- Before/fix commits: [before - c1e13037ca2d00426ec3ded842358741b89b591a  fix - b063cfe3c0237a08daf77c6fb1cb3cb0c9db849a]
+- Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48696878844/job/149686233760?pr=11, post commit hash - c1e13037ca2d00426ec3ded842358741b89b591a, new saved files in evidence/ - NameError.png
+                            Passing = URL - https://github.com/ZachPedley/calculator-/pull/11/changes/b063cfe3c0237a08daf77c6fb1cb3cb0c9db849a, post commit hash - b063cfe3c0237a08daf77c6fb1cb3cb0c9db849a, new saved files in evidence/ - N/A]
+- CI diagnosis: [Failing = event - push, runner - ubuntu-latest, job - tests, failed step - Run the tests, log message - FAILED test_batch_calculator.py::test_all_incorrect_inputs - NameError: name 'process_calcultion' is not defined
+                 Passing = event - push, runner - ubuntu-latest, job - tests, failed step - N\A, log message - test_batch_calculator.py::test_all_incorrect_inputs PASSED]
+- Cause and implementation fix: [cause - misspelled word, calcultion instead of calculation
+                                fix - spell the word correctly]
+- Review: [The test has revealed a mistype in an assert that stopped the program from running]
 
 ## 3. Repeatable checks and local hook
 

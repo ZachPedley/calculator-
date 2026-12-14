@@ -2,31 +2,25 @@
 A Python 3 calculator used from the Terminal, built step by step in SCCM4910 - DevOps.
 
 ## Acceptance Criteria
-These are the required behaviours state in my coursework brief\
-R1: Successful calculations - return ("OK", result, "")\
-R2: Expected errors - return ("ERROR", "", error_code)
+1: Calculator must have the 4 basic functions (Add, Subtract, Multiply, Divide)\
+2: Must be able to catch incorrect inputs and return the correct message / tuple\
+3: Must have CI checks to stop pushing of broken code
 
-## How to run it
-From Week 3: python3 calculator.py\
-Enter the first number, operator (+ - * /), then second number.\
-The program prints the result followed by the answer.
+## Commands
+Basic calculator: python3 calculator.py\
+Enter the first number, operator (+ - * /), then second number.
 
-## prerequisits
+Batch calculator: python3 batch_calculator.py\
+Automatically runs the calculator using values stored in a csv file.
+
+## Prerequisits
 python3 
 
-## What to run and expect
-Run:\
- ./run.sh   --> run the calculator\
- ./check.sh --> test the outputs of the calculator (expect 5 passed tests)\
- echo $?    --> check the exit status\
- 0 = Success\
- 1= Something failed\
- 5 = No test collected
+## Reused material
+Given lab material:\
+batch_runner.py, batch_calculator.py, math_exam.py, exam.uraz, keep-demo.log\
 
-Example test: 6 * 7\
-expected result: 42.0\
-enter Ctrl C to exit the running calculator 
+My lab work:\ 
+calculator.py, test_calculator.py, README.md, REQUIREMENTS.md, run.sh, check.sh, requirements-dev.txt, Dockerfile\
 
-Activate SCCM4910 environment:\
-source /opt/python-venv/sccm-4910/bin/activate\
-python3 -m pytest --version (Expect a version to be displayed)
+I was given step by step instructions on how to create the files listed in the my lab work section

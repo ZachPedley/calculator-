@@ -46,7 +46,7 @@ missing feature is acceptable; retain the test in the final suite.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R5&7, test_batch_calculator.py - test_all_incorrect_inputs()]
+- Requirement and retained test: [R1-6, test_batch_calculator.py - test_all_incorrect_inputs()]
 - Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - SyntaxError]
 - Before/fix commits: [before - 854f5626786519407b8a6bf8499fb654ebc8bcc7  fix - c1e13037ca2d00426ec3ded842358741b89b591a]
 - Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48694400016/job/149677728741?pr=11, post commit hash - 983f5668da1facb5d76a8592b356290d07f9ceef, new saved files in evidence/ - SyntaxError.png, mixed-results.csv, summary.txt, results.csv
@@ -62,7 +62,7 @@ missing feature is acceptable; retain the test in the final suite.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R5&7, test_batch_calculator.py - ]
+- Requirement and retained test: [R1-6, test_batch_calculator.py - ]
 - Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - NameError]
 - Before/fix commits: [before - c1e13037ca2d00426ec3ded842358741b89b591a  fix - b063cfe3c0237a08daf77c6fb1cb3cb0c9db849a]
 - Failing/passing CI runs: [Failing = URL - https://github.com/ZachPedley/calculator-/actions/runs/48696878844/job/149686233760?pr=11, post commit hash - c1e13037ca2d00426ec3ded842358741b89b591a, new saved files in evidence/ - NameError.png

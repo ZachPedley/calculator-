@@ -27,6 +27,8 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
+First run of test_batch_calculator.py before completing process_calculation()
+
 - Requirement and retained test: [R5&7, test_batch_calculator.py - test_add()]
 - Expected result and actual failure: [expected a return of ("OK", 10, ""), actual error = NotImplementedError]
 - Before/fix commits: [before - fe4f4c15df89eeec9c45304691ad1043f76c1aff  fix - 972d5c3d13a63c88d1723152c4973df761a50689]
@@ -46,6 +48,8 @@ missing feature is acceptable; retain the test in the final suite.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
+Fixing a Synatx error after writing test_batch_calculator.py
+
 - Requirement and retained test: [R1-6, test_batch_calculator.py - test_all_incorrect_inputs()]
 - Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - SyntaxError]
 - Before/fix commits: [before - 854f5626786519407b8a6bf8499fb654ebc8bcc7  fix - c1e13037ca2d00426ec3ded842358741b89b591a]
@@ -61,6 +65,8 @@ missing feature is acceptable; retain the test in the final suite.
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
+
+Fixing a name errorin test_batch_calculator that stopped the program from running
 
 - Requirement and retained test: [R1-6, test_batch_calculator.py - ]
 - Expected result and actual failure: [expected a return - ("ERROR", "", "UNKNOWNOPERATION"), actual error - NameError]

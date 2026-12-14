@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+echo "Running checks before the commit"
+./scripts/check.sh
+

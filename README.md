@@ -23,17 +23,17 @@ I was given step by step instructions on how to create the files listed in the m
 ### Activate virtual environment
 source /opt/python-venv/sccm-4910/bin/activate
 
-###Basic calculator
+### Basic calculator
 nano calculator.py\
 python3 calculator.py\
 Enter the first number, operator (+ - * /), then second number.
 
-###Batch calculator
+### Batch calculator
 nano batch_calculator.py\
 python3 batch_calculator.py\
 Automatically runs the calculator using values stored in a csv file.
 
-###Check script
+### Check script
 mkdir -p scripts\
 nano scripts/check.sh\
 ./check.sh

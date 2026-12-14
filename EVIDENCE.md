@@ -82,15 +82,19 @@ Fixing a name errorin test_batch_calculator that stopped the program from runnin
 ## 3. Repeatable checks and local hook
 
 - Common check script: [local path - Devops/calculator/scripts/check.sh CI - https://github.com/ZachPedley/calculator-/actions/runs/49313633563]
-- Prerequisites and hook installation: [README = Commands - prerequisits & Hook setup]
+- Prerequisites and hook installation: [README = Commands - prerequisites & Hook setup]
 - Blocked commit attempt: [FAILED test_batch_calculator.py::test_subtract - AssertionError: assert ('OK', 5.0, '') == ('OK', 6, '')
                            base commit = 8c36c02823daa79bdc923d9d3ce9a4e5d036e7b9 
                            working-tree state = On branch coursework Your branch is up to date with 'origin/coursework']
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Permitted commit after the fix: [committed an edited README.md after fixing the intentionally broken test, resulting hash = 93f3661dc4a6555ad8bf3aab45a703f254804fd2]
+- Hook limitations and independent CI checks: [The pre-commit check can be bypassed by using the command "git commit --no-verify" instead of the regular git commit
+                                               CI runs on github and cant be bypassed using a git command]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
+Base commit = 8c36c02823daa79bdc923d9d3ce9a4e5d036e7b9
+Commit after fix = 93f3661dc4a6555ad8bf3aab45a703f254804fd2
+Changes = changed the expected result in test_batch_calculator.py - test_divide from 5 to 6, causing the error
 
 ## 4. Native and container batch runs
 

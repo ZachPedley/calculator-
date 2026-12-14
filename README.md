@@ -42,9 +42,11 @@ Extra command to easily run the calculator:\
 nano scripts/run.sh\
 ./run.sh - manually input values and operators into the calculator
 
-###Hook setup
+### Hook setup
 mkdir -p hooks\
 nano hooks/pre-commit\
 chmod +x hooks/pre-commit\
 ./hooks/pre-commit
+
+### Docker
 

@@ -81,9 +81,11 @@ Fixing a name errorin test_batch_calculator that stopped the program from runnin
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
+- Common check script: [local path - Devops/calculator/scripts/check.sh CI - https://github.com/ZachPedley/calculator-/actions/runs/49313633563]
+- Prerequisites and hook installation: [README = Commands - prerequisits & Hook setup]
+- Blocked commit attempt: [FAILED test_batch_calculator.py::test_subtract - AssertionError: assert ('OK', 5.0, '') == ('OK', 6, '')
+                           base commit = 8c36c02823daa79bdc923d9d3ce9a4e5d036e7b9 
+                           working-tree state = On branch coursework Your branch is up to date with 'origin/coursework']
 - Permitted commit after the fix: [short transcript and resulting hash]
 - Hook limitations and independent CI checks: [your explanation]
 

@@ -19,8 +19,11 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: [7a7d226dba7423d568de51f5dad603726cf34fa9]
 - Reused lab files, tests and examples: [batch_runner.py, batch_calculator.py, math_exam.py, exam.uraz, keep-demo.log <- source = given lab material]
   [calculator.py, test_calculator.py, README.md, REQUIREMENTS.md, run.sh, check.sh, requirements-dev.txt, Dockerfile <- source = My work in labs, told what to do]
+  batch_calculator has been completed by me, README.md, check.sh and Dockerfile have all been changed by me through the coursework
 - Feature branch and PR: [coursework, PR Pending]
 - Self-review: [Pending step 4]
+
+Final commit before submission = 178b2f0cccbfa133dd16104a4fb4daa04c2dc000
 
 ## 2.1. Test failure, diagnosis and fix
 
@@ -78,6 +81,25 @@ Fixing a name errorin test_batch_calculator that stopped the program from runnin
 - Cause and implementation fix: [cause - misspelled word, calcultion instead of calculation
                                 fix - spell the word correctly]
 - Review: [The test has revealed a mistype in an assert that stopped the program from running]
+
+## 2.4. Test failure, diagnosis and fix
+
+Plan this before fixing the chosen missing requirement or defect. An initially
+missing feature is acceptable; retain the test in the final suite.
+
+Edit Dockerfile and diverge main
+
+- Requirement and retained test: []
+- Expected result and actual failure: [expected a return - clean working tree, actual error - Your branch and 'origin/main' have diverged,
+and have 1 and 2 different commits each, respectively. ]
+- Before/fix commits: [before - fe44c97b3bd88b2e985e8613063c1f4ecc1764fe  fix - 178b2f0cccbfa133dd16104a4fb4daa04c2dc000]
+- Failing/passing CI runs: [Failing = URL - N/A, post commit hash - N/A, new saved files in evidence/ - Diverged_branches.png
+                            Passing = URL - https://github.com/ZachPedley/calculator-/actions/runs/50047028281, post commit hash - 178b2f0cccbfa133dd16104a4fb4daa04c2dc000, new saved files in evidence/ - Fixed_branches.png]
+- CI diagnosis: [N/A]
+- Cause and implementation fix: [cause - committing a file from main branch then editing the same file on coursework branch. proceded to push and merge back to main without pushing the commit on main. caused the branches to diverge
+                                fix - git reset --hard origin/main <-- updated the local branch to what is stored on github, updating Dockerfile to the new version and fixing the diverged branches]
+- Review: [Don't commit on main and not push then change the same file on a different branch, push and merge back to main. this will cause the local main and remote main to diverge
+           git fetch --> git log --oneline --decorate --graph --all shows a graph of my branches and commits, helping me understand where I went wrong]
 
 ## 3. Repeatable checks and local hook
 R8-R9

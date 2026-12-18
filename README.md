@@ -1,5 +1,6 @@
 
-A Python 3 calculator used from the Terminal, built step by step in SCCM4910 - DevOps.
+A Python 3 calculator used from the Terminal, built step by step in SCCM4910 - DevOps.\
+No AI has been used for this project
 
 ## Acceptance Criteria
 1: Calculator must have the 4 basic functions (Add, Subtract, Multiply, Divide)\
@@ -11,10 +12,10 @@ python3\
 pytest 
 
 ## Reused material
-Given lab material: \
+Given lab material:\
 batch_runner.py, batch_calculator.py, math_exam.py, exam.uraz, keep-demo.log
 
-My lab work: \ 
+My lab work:\ 
 calculator.py, test_calculator.py, README.md, REQUIREMENTS.md, run.sh, check.sh, requirements-dev.txt, Dockerfile
 
 I was given step by step instructions on how to create the files listed in the my lab work section
